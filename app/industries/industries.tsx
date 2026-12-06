@@ -117,7 +117,7 @@ const industries = [
     ],
     icon: Network,
     image:
-      "https://images.unsplash.com/photo-1592833159117-adf7b8e7a4c5?q=85&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=85&w=1200&auto=format&fit=crop",
   },
   {
     number: "06",

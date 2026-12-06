@@ -1,3 +1,62 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --charzbox-dark: #12361f;
+  --charzbox-green: #246b32;
+  --charzbox-lime: #78b900;
+  --charzbox-light: #f7f7f2;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--charzbox-light);
+}
+
+body {
+  background: var(--charzbox-light);
+  color: #202820;
+}
+
+::selection {
+  background: var(--charzbox-lime);
+  color: var(--charzbox-dark);
+}
+
+/* Keep every page aligned with the CharzBox logo palette. */
+.bg-\[\#17251E\],
+.bg-\[\#263D30\],
+.bg-\[\#1D2A22\],
+.bg-\[\#101A15\] {
+  background-color: var(--charzbox-dark) !important;
+}
+
+.text-\[\#66816B\],
+.text-\[\#496B51\],
+.text-\[\#47745B\],
+.text-\[\#42664A\],
+.text-\[\#557A5C\],
+.text-\[\#82A889\] {
+  color: var(--charzbox-green) !important;
+}
+
+.text-\[\#A9C7A7\],
+.text-\[\#A9C9A9\],
+.text-\[\#A8C9AD\],
+.text-\[\#B4CDB0\],
+.text-\[\#80B98C\],
+.text-\[\#77B68B\],
+.text-\[\#9CC6A1\] {
+  color: var(--charzbox-lime) !important;
+}
+
+.bg-\[\#A9C7A7\],
+.bg-\[\#A9C9A9\],
+.bg-\[\#A8C9AD\],
+.bg-\[\#B4CDB0\],
+.bg-\[\#80B98C\],
+.bg-\[\#77B68B\],
+.bg-\[\#9CC6A1\] {
+  background-color: var(--charzbox-lime) !important;
+}

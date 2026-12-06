@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -19,6 +20,7 @@ const quickLinks = [
   { name: "Our Services", href: "/services" },
   { name: "Projects", href: "/projects" },
   { name: "Industries", href: "/industries" },
+  { name: "Gallery", href: "/gallery" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -77,21 +79,14 @@ export default function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <Link href="/" className="inline-flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#A9C7A7]">
-                <span className="text-[23px] font-bold tracking-[-2px] text-[#17251E]">
-                  C<span className="text-[#557A5C]">.</span>
-                </span>
-              </div>
-
-              <div>
-                <p className="text-[23px] font-bold leading-none tracking-[-1px]">
-                  charz<span className="font-medium text-[#A9C7A7]">box</span>
-                </p>
-                <p className="mt-1.5 text-[8px] font-semibold uppercase tracking-[2px] text-white/45">
-                  VBEZT Infra & Solutions
-                </p>
-              </div>
+            <Link href="/" className="inline-flex h-16 items-center">
+              <Image
+                src="/logo/logo.jpeg"
+                alt="CharzBox"
+                width={184}
+                height={92}
+                className="h-16 w-auto max-w-[184px] rounded-lg object-contain"
+              />
             </Link>
 
             <p className="mt-8 max-w-[320px] text-sm leading-8 text-white/55">

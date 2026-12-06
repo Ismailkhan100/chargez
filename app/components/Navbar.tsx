@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -18,6 +19,7 @@ const navLinks = [
   { name: "Services", href: "/services" },
   { name: "Projects", href: "/projects" },
   { name: "Industries", href: "/industries" },
+  { name: "Gallery", href: "/gallery" },
 ];
 
 export default function Navbar() {
@@ -50,24 +52,17 @@ export default function Navbar() {
           {/* BRAND */}
           <Link
             href="/"
-            className="group flex items-center gap-3"
+            className="group flex h-12 items-center"
             aria-label="CharzBox Home"
           >
-            <div className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl bg-[#263D30] transition-all duration-300 group-hover:rounded-2xl">
-              <span className="text-[19px] font-bold tracking-[-2px] text-[#F7F7F2]">
-                C<span className="text-[#B8C9A9]">.</span>
-              </span>
-              <div className="absolute bottom-0 left-0 h-[3px] w-full bg-[#A9BD98]" />
-            </div>
-
-            <div className="flex flex-col">
-              <span className="text-[21px] font-bold leading-none tracking-[-1.2px] text-[#202820]">
-                charz<span className="font-medium text-[#66816B]">box</span>
-              </span>
-              <span className="mt-[5px] text-[8px] font-semibold uppercase tracking-[2.5px] text-[#85877D]">
-                VBEZT Infra & Solutions
-              </span>
-            </div>
+            <Image
+              src="/logo/logo.jpeg"
+              alt="CharzBox - EV Charging and Infrastructure Solutions"
+              width={184}
+              height={92}
+              priority
+              className="h-12 w-auto max-w-[184px] object-contain mix-blend-multiply transition-opacity duration-300 group-hover:opacity-90"
+            />
           </Link>
 
           {/* DESKTOP NAVIGATION */}

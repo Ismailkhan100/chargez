@@ -22,6 +22,9 @@ const navLinks = [
   { name: "Gallery", href: "/gallery" },
 ];
 
+const BLUE = "#064DAA";
+const GREEN = "#32D400";
+
 export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -32,6 +35,7 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
+
     return () => {
       document.body.style.overflow = "";
     };
@@ -41,64 +45,84 @@ export default function Navbar() {
 
   return (
     <>
+      {/* NAVBAR */}
       <motion.header
         initial={{ y: -35, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-0 left-0 z-50 w-full border-b border-[#202820]/[0.08] bg-[#F7F7F2]/95 backdrop-blur-xl"
+        transition={{
+          duration: 0.7,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="fixed left-0 top-0 z-50 w-full border-b border-blue-900/[0.07] bg-white/95 backdrop-blur-xl"
       >
-        <div className="mx-auto flex h-[82px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14">
+        <div className="mx-auto flex h-[86px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14">
 
-          {/* BRAND */}
+          {/* BRAND LOGO */}
           <Link
             href="/"
-            className="group flex h-12 items-center"
             aria-label="CharzBox Home"
+            className="group flex shrink-0 items-center"
           >
             <Image
               src="/logo/logo.jpeg"
-              alt="CharzBox - EV Charging and Infrastructure Solutions"
-              width={184}
-              height={92}
+              alt="CharzBox EV Charging and Infrastructure Solutions"
+              width={230}
+              height={115}
               priority
-              className="h-12 w-auto max-w-[184px] object-contain mix-blend-multiply transition-opacity duration-300 group-hover:opacity-90"
+              className="h-[58px] w-auto max-w-[200px] object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:max-w-[220px]"
             />
           </Link>
 
           {/* DESKTOP NAVIGATION */}
-          <nav className="hidden items-center gap-1 lg:flex">
-            {navLinks.map((link) => (
+          <nav className="hidden items-center gap-0.5 xl:flex">
+            {navLinks.map((link, index) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`group relative px-[17px] py-3 text-[13px] font-medium transition-colors duration-300 ${
+                className={`group relative px-3.5 py-4 text-[11px] font-bold uppercase tracking-[1.2px] transition-colors duration-300 2xl:px-4 ${
                   isActive(link.href)
-                    ? "text-[#496B51]"
-                    : "text-[#62675F] hover:text-[#263D30]"
+                    ? "text-[#064DAA]"
+                    : "text-[#343D4A] hover:text-[#064DAA]"
                 }`}
               >
                 {link.name}
 
                 <span
-                  className={`absolute bottom-[3px] left-[17px] h-[2px] rounded-full bg-[#66816B] transition-all duration-300 ${
+                  className={`absolute bottom-[7px] left-3.5 h-[2px] rounded-full transition-all duration-300 2xl:left-4 ${
                     isActive(link.href)
-                      ? "w-[calc(100%-34px)]"
-                      : "w-0 group-hover:w-[calc(100%-34px)]"
+                      ? "w-[calc(100%-28px)] bg-[#32D400]"
+                      : "w-0 bg-[#32D400] group-hover:w-[calc(100%-28px)]"
                   }`}
                 />
+
+                {/* Active Indicator */}
+                {isActive(link.href) && (
+                  <motion.span
+                    layoutId="navActive"
+                    className="absolute -top-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#32D400]"
+                  />
+                )}
               </Link>
             ))}
           </nav>
 
           {/* DESKTOP CTA */}
-          <div className="hidden lg:block">
+          <div className="hidden xl:block">
             <Link
               href="/contact"
-              className="group flex items-center gap-3 rounded-full bg-[#263D30] py-[13px] pl-6 pr-[14px] text-[12px] font-semibold tracking-wide text-white transition-all duration-300 hover:bg-[#3D5B45] hover:shadow-[0_8px_25px_rgba(38,61,48,0.16)]"
+              className="group relative flex items-center gap-3 overflow-hidden rounded-full bg-[#064DAA] py-[13px] pl-6 pr-3.5 text-[11px] font-bold uppercase tracking-[1.2px] text-white transition-all duration-300 hover:shadow-[0_8px_25px_rgba(6,77,170,0.22)]"
             >
-              Let's Talk
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:rotate-45">
-                <ArrowUpRight size={15} />
+              <span className="absolute inset-0 origin-left scale-x-0 bg-[#32D400] transition-transform duration-500 group-hover:scale-x-100" />
+
+              <span className="relative z-10 transition-colors duration-300 group-hover:text-[#064DAA]">
+                Let's Talk
+              </span>
+
+              <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#064DAA]/10">
+                <ArrowUpRight
+                  size={16}
+                  className="transition-colors group-hover:text-[#064DAA]"
+                />
               </span>
             </Link>
           </div>
@@ -108,14 +132,26 @@ export default function Navbar() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#263D30]/15 text-[#263D30] transition-all hover:bg-[#263D30] hover:text-white lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#064DAA]/15 text-[#064DAA] transition-all duration-300 hover:bg-[#064DAA] hover:text-white xl:hidden"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={menuOpen ? "close" : "menu"}
-                initial={{ opacity: 0, rotate: -45, scale: 0.7 }}
-                animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, rotate: 45, scale: 0.7 }}
+                initial={{
+                  opacity: 0,
+                  rotate: -45,
+                  scale: 0.7,
+                }}
+                animate={{
+                  opacity: 1,
+                  rotate: 0,
+                  scale: 1,
+                }}
+                exit={{
+                  opacity: 0,
+                  rotate: 45,
+                  scale: 0.7,
+                }}
                 transition={{ duration: 0.18 }}
               >
                 {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -133,18 +169,22 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="fixed inset-x-0 top-[82px] z-40 border-b border-[#263D30]/10 bg-[#F7F7F2] px-6 pb-8 pt-5 shadow-[0_25px_45px_rgba(32,40,32,0.09)] lg:hidden"
+            className="fixed inset-x-0 top-[86px] z-40 border-b border-[#064DAA]/10 bg-white px-6 pb-8 pt-5 shadow-[0_25px_45px_rgba(6,77,170,0.08)] xl:hidden"
           >
             <div className="mx-auto max-w-[600px]">
+
+              {/* MOBILE HEADER */}
               <div className="mb-5 flex items-center justify-between">
-                <span className="text-[10px] font-semibold uppercase tracking-[2.5px] text-[#92958B]">
+                <span className="text-[10px] font-bold uppercase tracking-[2.5px] text-[#064DAA]">
                   Navigation
                 </span>
-                <span className="text-[10px] font-medium text-[#92958B]">
-                  EXPLORE CHARZBOX
+
+                <span className="text-[10px] font-semibold uppercase tracking-[1.5px] text-[#32D400]">
+                  Explore CharzBox
                 </span>
               </div>
 
+              {/* LINKS */}
               <nav className="flex flex-col">
                 {navLinks.map((link, index) => (
                   <motion.div
@@ -159,40 +199,57 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setMenuOpen(false)}
-                      className={`flex items-center justify-between border-b border-[#263D30]/10 py-[17px] text-[17px] font-medium transition-colors ${
+                      className={`flex items-center justify-between border-b border-[#064DAA]/10 py-[17px] text-[14px] font-bold uppercase tracking-[1.1px] transition-colors ${
                         isActive(link.href)
-                          ? "text-[#66816B]"
-                          : "text-[#263D30] hover:text-[#66816B]"
+                          ? "text-[#064DAA]"
+                          : "text-[#343D4A] hover:text-[#064DAA]"
                       }`}
                     >
-                      <span className="flex items-center gap-3">
-                        <span className="text-[10px] text-[#A2A69A]">
+                      <span className="flex items-center gap-4">
+                        <span className="text-[10px] font-bold text-[#32D400]">
                           0{index + 1}
                         </span>
+
                         {link.name}
                       </span>
 
                       <MoveUpRight
                         size={17}
-                        className={isActive(link.href) ? "text-[#66816B]" : "text-[#A2A69A]"}
+                        className={
+                          isActive(link.href)
+                            ? "text-[#32D400]"
+                            : "text-[#A3AAB5]"
+                        }
                       />
                     </Link>
                   </motion.div>
                 ))}
               </nav>
 
+              {/* MOBILE CTA */}
               <Link
                 href="/contact"
                 onClick={() => setMenuOpen(false)}
-                className="mt-7 flex w-full items-center justify-between rounded-full bg-[#263D30] px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#3D5B45]"
+                className="group mt-7 flex w-full items-center justify-between rounded-full bg-[#064DAA] px-6 py-4 text-[12px] font-bold uppercase tracking-[1px] text-white transition-all duration-300 hover:bg-[#32D400] hover:text-[#064DAA]"
               >
                 Let's Discuss Your Project
-                <ArrowUpRight size={18} />
+
+                <ArrowUpRight
+                  size={18}
+                  className="transition-transform duration-300 group-hover:rotate-45"
+                />
               </Link>
 
-              <p className="mt-6 text-center text-[10px] tracking-[1.5px] text-[#92958B]">
-                RELIABLE EV INFRASTRUCTURE PARTNER
-              </p>
+              {/* BRAND TAGLINE */}
+              <div className="mt-7 flex items-center justify-center gap-2">
+                <span className="h-[2px] w-6 bg-[#32D400]" />
+
+                <p className="text-center text-[9px] font-semibold uppercase tracking-[1.5px] text-[#064DAA]">
+                  EV Charging & Infrastructure Solutions
+                </p>
+
+                <span className="h-[2px] w-6 bg-[#32D400]" />
+              </div>
             </div>
           </motion.div>
         )}

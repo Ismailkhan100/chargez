@@ -15,25 +15,28 @@ import {
   ShieldCheck,
   Wrench,
   Check,
-  MoveUpRight,
   PlugZap,
-  HardHat,
   Activity,
 } from "lucide-react";
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 40 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+    transition: {
+      duration: 0.75,
+      ease: [0.22, 1, 0.36, 1],
+    },
   },
 };
 
 const stagger: Variants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.12 },
+    transition: {
+      staggerChildren: 0.12,
+    },
   },
 };
 
@@ -145,22 +148,26 @@ const services = [
 const sectors = [
   {
     title: "Residential Communities",
-    description: "EV charging infrastructure for apartments and housing societies.",
+    description:
+      "EV charging infrastructure for apartments and housing societies.",
     icon: Building2,
   },
   {
     title: "Commercial Buildings",
-    description: "Electrical and charging solutions for commercial properties.",
+    description:
+      "Electrical and charging solutions for commercial properties.",
     icon: Activity,
   },
   {
     title: "Corporate Offices",
-    description: "Infrastructure support for workplaces and office facilities.",
+    description:
+      "Infrastructure support for workplaces and office facilities.",
     icon: Zap,
   },
   {
     title: "EV Fleet Operators",
-    description: "Charging infrastructure support for fleet-based operations.",
+    description:
+      "Charging infrastructure support for fleet-based operations.",
     icon: PlugZap,
   },
 ];
@@ -169,31 +176,36 @@ const process = [
   {
     number: "01",
     title: "Understand",
-    description: "We understand your project goals, site conditions and technical requirements.",
+    description:
+      "We understand your project goals, site conditions and technical requirements.",
   },
   {
     number: "02",
     title: "Plan",
-    description: "We assess the site and identify a suitable execution approach.",
+    description:
+      "We assess the site and identify a suitable execution approach.",
   },
   {
     number: "03",
     title: "Execute",
-    description: "Our team coordinates the required installation and infrastructure work.",
+    description:
+      "Our team coordinates the required installation and infrastructure work.",
   },
   {
     number: "04",
     title: "Commission",
-    description: "We support testing, commissioning and project handover.",
+    description:
+      "We support testing, commissioning and project handover.",
   },
 ];
 
 export default function ServicesPage() {
   return (
-    <main className="overflow-hidden bg-[#F5F4EE] text-[#202820]">
+    <main className="overflow-hidden bg-[#F7F9FC] text-[#061A38]">
 
-      {/* HERO */}
-      <section className="relative min-h-[650px] overflow-hidden bg-[#17251E] text-white md:min-h-[730px]">
+      {/* HERO SECTION */}
+      <section className="relative min-h-[680px] overflow-hidden bg-[#061A38] text-white md:min-h-[760px]">
+
         <div className="absolute inset-0">
           <Image
             src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=85&w=2200&auto=format&fit=crop"
@@ -201,35 +213,57 @@ export default function ServicesPage() {
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-35"
+            className="object-cover opacity-30"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#111C16] via-[#17251E]/90 to-[#17251E]/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#17251E] via-transparent to-black/10" />
+
+          <div className="absolute inset-0 bg-gradient-to-r from-[#061A38] via-[#061A38]/95 to-[#061A38]/45" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#061A38] via-transparent to-black/20" />
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 0.15, scale: 1 }}
+            transition={{ duration: 1.5 }}
+            className="absolute -right-40 top-20 h-[550px] w-[550px] rounded-full border border-[#32D400]"
+          />
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.7 }}
+            animate={{ opacity: 0.12, scale: 1 }}
+            transition={{ duration: 1.8, delay: 0.2 }}
+            className="absolute -right-20 top-40 h-[350px] w-[350px] rounded-full border border-[#32D400]"
+          />
         </div>
 
-        <div className="relative mx-auto flex min-h-[650px] max-w-[1440px] flex-col justify-center px-6 pb-24 pt-36 md:min-h-[730px] md:px-14 lg:px-24">
+        <div className="relative mx-auto flex min-h-[680px] max-w-[1440px] flex-col justify-center px-6 pb-24 pt-36 md:min-h-[760px] md:px-14 lg:px-24">
+
           <motion.div
             variants={stagger}
             initial="hidden"
             animate="visible"
             className="max-w-5xl"
           >
-            <motion.div variants={fadeUp} className="mb-8 flex items-center gap-3">
-              <span className="h-px w-12 bg-[#A9C9A9]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.32em] text-[#A9C9A9]">
+            <motion.div
+              variants={fadeUp}
+              className="mb-8 flex items-center gap-3"
+            >
+              <span className="h-px w-12 bg-[#32D400]" />
+
+              <span className="text-[10px] font-bold uppercase tracking-[0.32em] text-[#32D400]">
                 What we do
               </span>
             </motion.div>
 
             <motion.h1
               variants={fadeUp}
-              className="text-5xl font-medium leading-[1.08] tracking-[-0.055em] sm:text-6xl md:text-7xl lg:text-[90px]"
+              className="text-5xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-6xl md:text-7xl lg:text-[90px]"
             >
               Infrastructure
               <br />
               built around
               <br />
-              <span className="text-[#A9C9A9]">your needs.</span>
+              <span className="text-[#32D400]">
+                your needs.
+              </span>
             </motion.h1>
 
             <motion.p
@@ -241,18 +275,25 @@ export default function ServicesPage() {
               to support the infrastructure behind tomorrow.
             </motion.p>
 
-            <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-4">
+            <motion.div
+              variants={fadeUp}
+              className="mt-10 flex flex-wrap gap-4"
+            >
               <Link
                 href="#our-services"
-                className="group inline-flex items-center gap-3 rounded-full bg-[#B4CDB0] px-7 py-4 text-sm font-semibold text-[#17251E] transition-all duration-300 hover:bg-white"
+                className="group inline-flex items-center gap-3 rounded-full bg-[#32D400] px-7 py-4 text-sm font-bold text-[#061A38] transition-all duration-300 hover:bg-white hover:shadow-[0_0_30px_rgba(50,212,0,0.25)]"
               >
                 Explore services
-                <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+
+                <ArrowUpRight
+                  size={17}
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
               </Link>
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-3 rounded-full border border-white/30 px-7 py-4 text-sm font-medium text-white transition-all duration-300 hover:border-white hover:bg-white/10"
+                className="inline-flex items-center gap-3 rounded-full border border-white/30 px-7 py-4 text-sm font-medium text-white transition-all duration-300 hover:border-[#32D400] hover:bg-[#32D400]/10"
               >
                 Discuss a project
                 <ArrowRight size={17} />
@@ -264,6 +305,7 @@ export default function ServicesPage() {
             <span className="text-[10px] uppercase tracking-[0.25em] text-white/50">
               Our services
             </span>
+
             <span className="text-[10px] uppercase tracking-[0.25em] text-white/50">
               VBEZT Infra & Solutions
             </span>
@@ -271,28 +313,32 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* INTRO */}
+      {/* INTRO SECTION */}
       <section className="px-6 py-24 md:px-14 md:py-32 lg:px-24">
         <div className="mx-auto grid max-w-[1280px] gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+
           <motion.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.3 }}
           >
             <div className="mb-7 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#66816B]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#66816B]">
+              <span className="h-px w-9 bg-[#32D400]" />
+
+              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#061A38]">
                 Our expertise
               </span>
             </div>
 
-            <h2 className="text-4xl font-medium leading-[1.15] tracking-[-0.045em] md:text-5xl lg:text-[58px]">
+            <h2 className="text-4xl font-semibold leading-[1.15] tracking-[-0.045em] md:text-5xl lg:text-[58px]">
               Connected
               <br />
               solutions.
               <br />
-              <span className="text-[#66816B]">One direction.</span>
+              <span className="text-[#32D400]">
+                One direction.
+              </span>
             </h2>
           </motion.div>
 
@@ -300,16 +346,16 @@ export default function ServicesPage() {
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.3 }}
             className="flex flex-col justify-center"
           >
-            <p className="text-xl leading-9 text-[#38453C] md:text-2xl md:leading-10">
+            <p className="text-xl leading-9 text-[#263B59] md:text-2xl md:leading-10">
               Infrastructure projects need more than equipment. They need
               careful planning, reliable execution and the right technical
               support.
             </p>
 
-            <p className="mt-6 text-base leading-8 text-[#737B72]">
+            <p className="mt-6 text-base leading-8 text-[#6B7890]">
               At CharzBox, we bring EV charging infrastructure, electrical
               works and project coordination together to support the
               requirements of residential, commercial and enterprise projects.
@@ -320,32 +366,39 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* SERVICES */}
-      <section id="our-services" className="scroll-mt-24 bg-[#E9ECE4] px-6 py-24 md:px-14 md:py-32 lg:px-24">
+      {/* SERVICES SECTION */}
+      <section
+        id="our-services"
+        className="scroll-mt-24 bg-[#EDF2F8] px-6 py-24 md:px-14 md:py-32 lg:px-24"
+      >
         <div className="mx-auto max-w-[1280px]">
+
           <motion.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.3 }}
             className="mb-16 flex flex-col justify-between gap-7 lg:flex-row lg:items-end"
           >
             <div>
               <div className="mb-7 flex items-center gap-3">
-                <span className="h-px w-9 bg-[#66816B]" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#66816B]">
+                <span className="h-px w-9 bg-[#32D400]" />
+
+                <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#061A38]">
                   Our services
                 </span>
               </div>
 
-              <h2 className="text-4xl font-medium leading-[1.15] tracking-[-0.045em] md:text-6xl">
+              <h2 className="text-4xl font-semibold leading-[1.15] tracking-[-0.045em] md:text-6xl">
                 What we bring
                 <br />
-                <span className="text-[#66816B]">to your project.</span>
+                <span className="text-[#32D400]">
+                  to your project.
+                </span>
               </h2>
             </div>
 
-            <p className="max-w-md text-sm leading-7 text-[#727D70]">
+            <p className="max-w-md text-sm leading-7 text-[#6B7890]">
               Explore our core capabilities across EV charging,
               electrical infrastructure and project support.
             </p>
@@ -358,61 +411,95 @@ export default function ServicesPage() {
               return (
                 <motion.article
                   key={service.number}
-                  initial={{ opacity: 0, y: 35 }}
+                  initial={{ opacity: 0, y: 45 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
-                  transition={{ duration: 0.65, delay: 0.05 }}
-                  className="group grid overflow-hidden bg-[#F7F7F2] lg:grid-cols-[0.95fr_1.05fr]"
+                  transition={{
+                    duration: 0.7,
+                    delay: index * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group grid overflow-hidden rounded-2xl border border-[#DCE5F0] bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-[#32D400]/50 hover:shadow-[0_20px_60px_rgba(6,26,56,0.08)] lg:grid-cols-[0.95fr_1.05fr]"
                 >
-                  <div className={`relative min-h-[280px] overflow-hidden ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+
+                  {/* IMAGE */}
+                  <div
+                    className={`relative min-h-[280px] overflow-hidden ${
+                      index % 2 === 1 ? "lg:order-2" : ""
+                    }`}
+                  >
                     <Image
                       src={service.image}
                       alt={service.title}
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover transition-transform duration-1000 group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-[#17251E]/15 transition-colors duration-500 group-hover:bg-[#17251E]/5" />
 
-                    <div className="absolute left-7 top-7 flex h-12 w-12 items-center justify-center rounded-full bg-[#F5F4EE] text-[#42664A]">
-                      <Icon size={22} strokeWidth={1.6} />
+                    <div className="absolute inset-0 bg-[#061A38]/25 transition-all duration-500 group-hover:bg-[#061A38]/10" />
+
+                    <div className="absolute left-7 top-7 flex h-12 w-12 items-center justify-center rounded-xl border border-white/30 bg-[#061A38]/80 text-[#32D400] backdrop-blur-md transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-[#32D400] group-hover:text-[#061A38]">
+                      <Icon size={22} strokeWidth={1.7} />
                     </div>
 
-                    <span className="absolute bottom-7 left-7 text-sm font-medium tracking-[0.2em] text-white drop-shadow">
+                    <span className="absolute bottom-7 left-7 text-sm font-bold tracking-[0.2em] text-white drop-shadow">
                       {service.number}
                     </span>
+
+                    <div className="absolute bottom-7 right-7 flex h-11 w-11 items-center justify-center rounded-full border border-white/50 text-white transition-all duration-500 group-hover:rotate-45 group-hover:border-[#32D400] group-hover:bg-[#32D400] group-hover:text-[#061A38]">
+                      <ArrowUpRight size={19} />
+                    </div>
                   </div>
 
+                  {/* CONTENT */}
                   <div className="flex flex-col justify-center p-8 md:p-12 lg:p-14">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.23em] text-[#66816B]">
+
+                    <span className="text-[10px] font-bold uppercase tracking-[0.23em] text-[#32D400]">
                       {service.subtitle}
                     </span>
 
-                    <h3 className="mt-4 text-3xl font-medium leading-tight tracking-[-0.04em] md:text-4xl">
+                    <h3 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.04em] text-[#061A38] md:text-4xl">
                       {service.title}
                     </h3>
 
-                    <p className="mt-5 max-w-xl text-sm leading-7 text-[#747D72]">
+                    <p className="mt-5 max-w-xl text-sm leading-7 text-[#6B7890]">
                       {service.description}
                     </p>
 
                     <div className="mt-8 grid gap-x-6 gap-y-4 sm:grid-cols-2">
-                      {service.features.map((feature) => (
-                        <div key={feature} className="flex items-start gap-3">
-                          <Check size={15} className="mt-0.5 shrink-0 text-[#66816B]" />
-                          <span className="text-xs leading-5 text-[#596358]">
+                      {service.features.map((feature, featureIndex) => (
+                        <motion.div
+                          key={feature}
+                          initial={{ opacity: 0, x: -12 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true }}
+                          transition={{
+                            duration: 0.4,
+                            delay: featureIndex * 0.06,
+                          }}
+                          className="flex items-start gap-3"
+                        >
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#32D400]/10 text-[#32D400] transition-colors duration-300 group-hover:bg-[#32D400] group-hover:text-[#061A38]">
+                            <Check size={12} strokeWidth={3} />
+                          </span>
+
+                          <span className="text-xs leading-5 text-[#4F6079]">
                             {feature}
                           </span>
-                        </div>
+                        </motion.div>
                       ))}
                     </div>
 
                     <Link
                       href="/contact"
-                      className="group/link mt-9 inline-flex w-fit items-center gap-3 border-b border-[#A8B7A5] pb-2 text-sm font-semibold text-[#42664A]"
+                      className="group/link mt-9 inline-flex w-fit items-center gap-3 border-b border-[#32D400]/50 pb-2 text-sm font-bold text-[#061A38] transition-colors hover:border-[#32D400] hover:text-[#32D400]"
                     >
                       Discuss this service
-                      <ArrowUpRight size={17} className="transition-transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1" />
+
+                      <ArrowUpRight
+                        size={17}
+                        className="transition-transform duration-300 group-hover/link:translate-x-1 group-hover/link:-translate-y-1"
+                      />
                     </Link>
                   </div>
                 </motion.article>
@@ -422,27 +509,31 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* INDUSTRIES */}
+      {/* INDUSTRIES SECTION */}
       <section className="px-6 py-24 md:px-14 md:py-32 lg:px-24">
         <div className="mx-auto max-w-[1280px]">
+
           <motion.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.3 }}
             className="max-w-3xl"
           >
             <div className="mb-7 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#66816B]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#66816B]">
+              <span className="h-px w-9 bg-[#32D400]" />
+
+              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#061A38]">
                 Where we work
               </span>
             </div>
 
-            <h2 className="text-4xl font-medium leading-[1.15] tracking-[-0.045em] md:text-6xl">
+            <h2 className="text-4xl font-semibold leading-[1.15] tracking-[-0.045em] md:text-6xl">
               Solutions across
               <br />
-              <span className="text-[#66816B]">different environments.</span>
+              <span className="text-[#32D400]">
+                different environments.
+              </span>
             </h2>
           </motion.div>
 
@@ -460,24 +551,27 @@ export default function ServicesPage() {
                 <motion.div
                   variants={fadeUp}
                   key={sector.title}
-                  className="group min-h-[270px] border border-[#DADDD3] p-7 transition-all duration-300 hover:-translate-y-2 hover:border-[#66816B] hover:bg-[#E9ECE4]"
+                  className="group min-h-[270px] rounded-2xl border border-[#DCE5F0] bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-[#32D400]/60 hover:bg-[#061A38] hover:shadow-[0_20px_45px_rgba(6,26,56,0.12)]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs tracking-widest text-[#9AA197]">
+                    <span className="text-xs tracking-widest text-[#9AA8BB] transition-colors group-hover:text-white/50">
                       0{index + 1}
                     </span>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E9ECE4] text-[#66816B] transition-all duration-300 group-hover:bg-[#66816B] group-hover:text-white">
-                      <Icon size={20} strokeWidth={1.6} />
+
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EDF2F8] text-[#061A38] transition-all duration-500 group-hover:rotate-6 group-hover:bg-[#32D400]">
+                      <Icon size={20} strokeWidth={1.7} />
                     </div>
                   </div>
 
-                  <h3 className="mt-14 text-xl font-medium leading-snug">
+                  <h3 className="mt-14 text-xl font-semibold leading-snug text-[#061A38] transition-colors group-hover:text-white">
                     {sector.title}
                   </h3>
 
-                  <p className="mt-4 text-sm leading-7 text-[#788176]">
+                  <p className="mt-4 text-sm leading-7 text-[#6B7890] transition-colors group-hover:text-white/60">
                     {sector.description}
                   </p>
+
+                  <div className="mt-6 h-1 w-8 rounded-full bg-[#32D400] transition-all duration-500 group-hover:w-16" />
                 </motion.div>
               );
             })}
@@ -485,9 +579,15 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* PROCESS */}
-      <section className="bg-[#17251E] px-6 py-24 text-white md:px-14 md:py-32 lg:px-24">
+      {/* PROCESS SECTION */}
+      <section className="relative overflow-hidden bg-[#061A38] px-6 py-24 text-white md:px-14 md:py-32 lg:px-24">
+
+        <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full border border-[#32D400]/10" />
+
+        <div className="pointer-events-none absolute -right-20 -top-20 h-[350px] w-[350px] rounded-full border border-[#32D400]/10" />
+
         <div className="mx-auto max-w-[1280px]">
+
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -495,16 +595,19 @@ export default function ServicesPage() {
             viewport={{ once: true }}
           >
             <div className="mb-7 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#A9C9A9]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#A9C9A9]">
+              <span className="h-px w-9 bg-[#32D400]" />
+
+              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#32D400]">
                 How we work
               </span>
             </div>
 
-            <h2 className="text-4xl font-medium leading-[1.15] tracking-[-0.045em] md:text-6xl">
+            <h2 className="text-4xl font-semibold leading-[1.15] tracking-[-0.045em] md:text-6xl">
               A considered approach.
               <br />
-              <span className="text-[#A9C9A9]">From start to handover.</span>
+              <span className="text-[#32D400]">
+                From start to handover.
+              </span>
             </h2>
           </motion.div>
 
@@ -513,39 +616,46 @@ export default function ServicesPage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="mt-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4"
+            className="relative mt-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4"
           >
             {process.map((item, index) => (
               <motion.div
                 variants={fadeUp}
                 key={item.number}
-                className="relative border-t border-white/20 pt-7"
+                className="group relative border-t border-white/20 pt-7 transition-colors duration-500 hover:border-[#32D400]"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs tracking-[0.2em] text-[#A9C9A9]">
+                  <span className="text-xs tracking-[0.2em] text-[#32D400]">
                     {item.number}
                   </span>
+
                   {index !== 3 && (
-                    <ArrowUpRight size={17} className="text-white/40" />
+                    <ArrowUpRight
+                      size={17}
+                      className="text-white/40 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#32D400]"
+                    />
                   )}
                 </div>
 
-                <h3 className="mt-12 text-2xl font-medium">
+                <h3 className="mt-12 text-2xl font-semibold transition-colors group-hover:text-[#32D400]">
                   {item.title}
                 </h3>
 
                 <p className="mt-4 text-sm leading-7 text-white/55">
                   {item.description}
                 </p>
+
+                <div className="mt-7 h-1 w-8 rounded-full bg-[#32D400]/40 transition-all duration-500 group-hover:w-16 group-hover:bg-[#32D400]" />
               </motion.div>
             ))}
           </motion.div>
         </div>
       </section>
 
-      {/* QUALITY */}
+      {/* QUALITY SECTION */}
       <section className="px-6 py-24 md:px-14 md:py-28 lg:px-24">
         <div className="mx-auto grid max-w-[1280px] gap-12 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -553,19 +663,20 @@ export default function ServicesPage() {
             viewport={{ once: true }}
           >
             <div className="mb-7 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#66816B]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#66816B]">
+              <span className="h-px w-9 bg-[#32D400]" />
+
+              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#061A38]">
                 Our commitment
               </span>
             </div>
 
-            <h2 className="text-4xl font-medium leading-[1.15] tracking-[-0.045em] md:text-5xl lg:text-6xl">
+            <h2 className="text-4xl font-semibold leading-[1.15] tracking-[-0.045em] md:text-5xl lg:text-6xl">
               Quality is not
               <br />
               an afterthought.
             </h2>
 
-            <p className="mt-7 max-w-xl text-base leading-8 text-[#737B72]">
+            <p className="mt-7 max-w-xl text-base leading-8 text-[#6B7890]">
               Every infrastructure project deserves attention to detail.
               We focus on electrical safety practices, quality workmanship,
               technical coordination and appropriate testing throughout
@@ -578,43 +689,66 @@ export default function ServicesPage() {
                 "Attention to technical requirements",
                 "Quality-focused workmanship",
                 "Testing and handover coordination",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-3">
-                  <ShieldCheck size={18} className="text-[#66816B]" />
-                  <span className="text-sm text-[#4F5C50]">{item}</span>
-                </div>
+              ].map((item, index) => (
+                <motion.div
+                  key={item}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: index * 0.1 }}
+                  className="group flex items-center gap-3"
+                >
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#32D400]/10 transition-all duration-300 group-hover:bg-[#32D400]">
+                    <ShieldCheck
+                      size={18}
+                      className="text-[#32D400] transition-colors group-hover:text-[#061A38]"
+                    />
+                  </div>
+
+                  <span className="text-sm font-medium text-[#4F6079]">
+                    {item}
+                  </span>
+                </motion.div>
               ))}
             </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, scale: 0.94, x: 30 }}
+            whileInView={{ opacity: 1, scale: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative min-h-[420px] overflow-hidden"
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="group relative min-h-[420px] overflow-hidden rounded-2xl"
           >
             <Image
               src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=85&w=1200&auto=format&fit=crop"
               alt="Electrical engineering and technical inspection"
               fill
               sizes="(max-width: 1024px) 100vw, 45vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-1000 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#17251E]/50 to-transparent" />
+
+            <div className="absolute inset-0 bg-gradient-to-t from-[#061A38]/80 via-[#061A38]/10 to-transparent" />
+
             <div className="absolute bottom-8 left-8 flex items-center gap-3 text-white">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#B4CDB0] text-[#17251E]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#32D400] text-[#061A38]">
                 <ShieldCheck size={21} />
               </div>
-              <span className="text-sm font-medium">Safety. Quality. Reliability.</span>
+
+              <span className="text-sm font-semibold">
+                Safety. Quality. Reliability.
+              </span>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative overflow-hidden bg-[#E5EAE0] px-6 py-24 md:px-14 md:py-32 lg:px-24">
-        <div className="pointer-events-none absolute -right-20 -top-32 h-[450px] w-[450px] rounded-full border border-[#9AAA95]/30" />
+      {/* FINAL CTA */}
+      <section className="relative overflow-hidden bg-[#EDF2F8] px-6 py-24 md:px-14 md:py-32 lg:px-24">
+
+        <div className="pointer-events-none absolute -right-20 -top-32 h-[450px] w-[450px] rounded-full border border-[#061A38]/10" />
+
+        <div className="pointer-events-none absolute -right-5 -top-16 h-[320px] w-[320px] rounded-full border border-[#32D400]/20" />
 
         <motion.div
           variants={fadeUp}
@@ -625,19 +759,22 @@ export default function ServicesPage() {
         >
           <div>
             <div className="mb-7 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#66816B]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#66816B]">
+              <span className="h-px w-9 bg-[#32D400]" />
+
+              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#061A38]">
                 Start your project
               </span>
             </div>
 
-            <h2 className="max-w-3xl text-4xl font-medium leading-[1.15] tracking-[-0.045em] md:text-6xl">
+            <h2 className="max-w-3xl text-4xl font-semibold leading-[1.15] tracking-[-0.045em] md:text-6xl">
               Let&apos;s find the
               <br />
-              <span className="text-[#66816B]">right solution.</span>
+              <span className="text-[#32D400]">
+                right solution.
+              </span>
             </h2>
 
-            <p className="mt-6 max-w-xl text-base leading-8 text-[#737D71]">
+            <p className="mt-6 max-w-xl text-base leading-8 text-[#6B7890]">
               Have an EV charging or electrical infrastructure requirement?
               Tell us about your project.
             </p>
@@ -645,10 +782,11 @@ export default function ServicesPage() {
 
           <Link
             href="/contact"
-            className="group inline-flex shrink-0 items-center gap-5 rounded-full bg-[#17251E] px-8 py-5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#42664A]"
+            className="group inline-flex shrink-0 items-center gap-5 rounded-full bg-[#061A38] px-8 py-5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#32D400] hover:text-[#061A38] hover:shadow-[0_0_30px_rgba(50,212,0,0.2)]"
           >
             Talk to our team
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#B4CDB0] text-[#17251E] transition-transform duration-300 group-hover:rotate-45">
+
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#32D400] text-[#061A38] transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#061A38] group-hover:text-[#32D400]">
               <ArrowUpRight size={18} />
             </span>
           </Link>

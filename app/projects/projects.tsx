@@ -11,11 +11,14 @@ import {
   Building2,
   Cable,
   MapPin,
-  MoveUpRight,
   CheckCircle2,
   Layers3,
-  BriefcaseBusiness,
 } from "lucide-react";
+
+const NAVY = "#061A38";
+const BLUE = "#0B3F91";
+const GREEN = "#32D400";
+const LIGHT = "#F4F8FC";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 30 },
@@ -128,10 +131,10 @@ const highlights = [
 
 export default function ProjectsPage() {
   return (
-    <main className="overflow-hidden bg-[#F5F4EE] text-[#202820]">
+    <main className="overflow-hidden bg-[#F4F8FC] text-[#061A38]">
 
       {/* HERO */}
-      <section className="relative min-h-[650px] overflow-hidden bg-[#17251E] text-white md:min-h-[730px]">
+      <section className="relative min-h-[650px] overflow-hidden bg-[#061A38] text-white md:min-h-[730px]">
         <div className="absolute inset-0">
           <Image
             src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=85&w=2200&auto=format&fit=crop"
@@ -141,8 +144,12 @@ export default function ProjectsPage() {
             sizes="100vw"
             className="object-cover opacity-35"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#101A15] via-[#17251E]/90 to-[#17251E]/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#17251E] via-transparent to-black/10" />
+
+          <div className="absolute inset-0 bg-gradient-to-r from-[#061A38] via-[#061A38]/90 to-[#0B3F91]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#061A38] via-transparent to-black/10" />
+
+          <div className="absolute -right-24 top-20 h-[450px] w-[450px] rounded-full border border-[#32D400]/20" />
+          <div className="absolute -right-10 top-36 h-[300px] w-[300px] rounded-full border border-[#32D400]/15" />
         </div>
 
         <div className="relative mx-auto flex min-h-[650px] max-w-[1440px] flex-col justify-center px-6 pb-24 pt-36 md:min-h-[730px] md:px-14 lg:px-24">
@@ -153,21 +160,21 @@ export default function ProjectsPage() {
             className="max-w-5xl"
           >
             <motion.div variants={fadeUp} className="mb-8 flex items-center gap-3">
-              <span className="h-px w-12 bg-[#A9C9A9]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.32em] text-[#A9C9A9]">
-                Our work
+              <span className="h-[2px] w-12 bg-[#32D400]" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.32em] text-[#32D400]">
+                Our work · CharzBox
               </span>
             </motion.div>
 
             <motion.h1
               variants={fadeUp}
-              className="text-5xl font-medium leading-[1.08] tracking-[-0.055em] sm:text-6xl md:text-7xl lg:text-[90px]"
+              className="text-5xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-6xl md:text-7xl lg:text-[90px]"
             >
               Projects that
               <br />
               move ideas
               <br />
-              <span className="text-[#A9C9A9]">into reality.</span>
+              <span className="text-[#32D400]">into reality.</span>
             </motion.h1>
 
             <motion.p
@@ -182,18 +189,21 @@ export default function ProjectsPage() {
             <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-4">
               <Link
                 href="#project-list"
-                className="group inline-flex items-center gap-3 rounded-full bg-[#B4CDB0] px-7 py-4 text-sm font-semibold text-[#17251E] transition-all duration-300 hover:bg-white"
+                className="group inline-flex items-center gap-3 rounded-full bg-[#32D400] px-7 py-4 text-sm font-bold text-[#061A38] transition-all duration-300 hover:bg-white"
               >
                 Explore projects
-                <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <ArrowUpRight
+                  size={17}
+                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
               </Link>
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-3 rounded-full border border-white/30 px-7 py-4 text-sm font-medium text-white transition-all duration-300 hover:border-white hover:bg-white/10"
+                className="inline-flex items-center gap-3 rounded-full border border-white/30 px-7 py-4 text-sm font-medium text-white transition-all duration-300 hover:border-[#32D400] hover:bg-[#32D400]/10"
               >
                 Start a project
-                <ArrowRight size={17} />
+                <ArrowRight size={17} className="text-[#32D400]" />
               </Link>
             </motion.div>
           </motion.div>
@@ -219,16 +229,16 @@ export default function ProjectsPage() {
             viewport={{ once: true }}
           >
             <div className="mb-7 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#66816B]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#66816B]">
+              <span className="h-[2px] w-9 bg-[#32D400]" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#0B3F91]">
                 Our experience
               </span>
             </div>
 
-            <h2 className="text-4xl font-medium leading-[1.15] tracking-[-0.045em] md:text-5xl lg:text-[58px]">
+            <h2 className="text-4xl font-semibold leading-[1.15] tracking-[-0.045em] md:text-5xl lg:text-[58px]">
               Practical work.
               <br />
-              <span className="text-[#66816B]">Real infrastructure.</span>
+              <span className="text-[#0B3F91]">Real infrastructure.</span>
             </h2>
           </motion.div>
 
@@ -239,12 +249,12 @@ export default function ProjectsPage() {
             viewport={{ once: true }}
             className="flex flex-col justify-center"
           >
-            <p className="text-xl leading-9 text-[#38453C] md:text-2xl md:leading-10">
+            <p className="text-xl leading-9 text-[#18345C] md:text-2xl md:leading-10">
               Every project comes with its own technical requirements,
               environment and execution challenges.
             </p>
 
-            <p className="mt-6 text-base leading-8 text-[#737B72]">
+            <p className="mt-6 text-base leading-8 text-[#64748B]">
               Our project experience includes EV charger installation,
               electrical integration, multi-site charging infrastructure
               and site assessment. These selected examples reflect the
@@ -255,7 +265,7 @@ export default function ProjectsPage() {
       </section>
 
       {/* PROJECT HIGHLIGHTS */}
-      <section className="bg-[#E9ECE4] px-6 py-20 md:px-14 lg:px-24">
+      <section className="bg-[#EAF1FA] px-6 py-20 md:px-14 lg:px-24">
         <div className="mx-auto grid max-w-[1280px] gap-8 md:grid-cols-3">
           {highlights.map((item, index) => {
             const Icon = item.icon;
@@ -268,15 +278,17 @@ export default function ProjectsPage() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="flex items-start gap-5 border-b border-[#D0D8CD] pb-7 md:border-b-0 md:border-r md:pb-0 last:border-0"
+                className="flex items-start gap-5 border-b border-[#D1DFEF] pb-7 md:border-b-0 md:border-r md:pb-0 last:border-0"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F5F4EE] text-[#66816B]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#0B3F91] shadow-sm transition-colors duration-300 hover:bg-[#32D400] hover:text-[#061A38]">
                   <Icon size={21} strokeWidth={1.6} />
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-medium">{item.title}</h3>
-                  <p className="mt-2 max-w-xs text-sm leading-7 text-[#737D71]">
+                  <h3 className="text-lg font-semibold text-[#061A38]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 max-w-xs text-sm leading-7 text-[#64748B]">
                     {item.description}
                   </p>
                 </div>
@@ -287,7 +299,10 @@ export default function ProjectsPage() {
       </section>
 
       {/* PROJECT LIST */}
-      <section id="project-list" className="scroll-mt-24 px-6 py-24 md:px-14 md:py-32 lg:px-24">
+      <section
+        id="project-list"
+        className="scroll-mt-24 px-6 py-24 md:px-14 md:py-32 lg:px-24"
+      >
         <div className="mx-auto max-w-[1280px]">
           <motion.div
             variants={fadeUp}
@@ -297,20 +312,20 @@ export default function ProjectsPage() {
             className="mb-16"
           >
             <div className="mb-7 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#66816B]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#66816B]">
+              <span className="h-[2px] w-9 bg-[#32D400]" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#0B3F91]">
                 Selected work
               </span>
             </div>
 
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-              <h2 className="text-4xl font-medium leading-[1.15] tracking-[-0.045em] md:text-6xl">
+              <h2 className="text-4xl font-semibold leading-[1.15] tracking-[-0.045em] md:text-6xl">
                 Projects &amp;
                 <br />
-                <span className="text-[#66816B]">installations.</span>
+                <span className="text-[#0B3F91]">installations.</span>
               </h2>
 
-              <p className="max-w-md text-sm leading-7 text-[#737D71]">
+              <p className="max-w-md text-sm leading-7 text-[#64748B]">
                 A selection of project references highlighting our work
                 across EV charging and electrical infrastructure.
               </p>
@@ -329,9 +344,12 @@ export default function ProjectsPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.7 }}
-                  className={`grid items-center gap-9 lg:grid-cols-2 lg:gap-16 ${reverse ? "lg:[&>div:first-child]:order-2" : ""}`}
+                  className={`grid items-center gap-9 lg:grid-cols-2 lg:gap-16 ${
+                    reverse ? "lg:[&>div:first-child]:order-2" : ""
+                  }`}
                 >
-                  <div className="group relative min-h-[340px] overflow-hidden bg-[#E5E8DF] md:min-h-[470px]">
+                  {/* PROJECT IMAGE */}
+                  <div className="group relative min-h-[340px] overflow-hidden rounded-2xl bg-[#EAF1FA] md:min-h-[470px]">
                     <Image
                       src={project.image}
                       alt={`${project.name} - ${project.title}`}
@@ -340,56 +358,60 @@ export default function ProjectsPage() {
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#17251E]/55 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#061A38]/70 via-transparent to-[#061A38]/10" />
 
-                    <div className="absolute left-7 top-7 flex items-center gap-3 rounded-full bg-[#F5F4EE] px-4 py-2.5 text-xs font-semibold text-[#42664A]">
-                      <Icon size={15} />
+                    <div className="absolute left-7 top-7 flex items-center gap-3 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-[#0B3F91] shadow-lg">
+                      <Icon size={15} className="text-[#32D400]" />
                       {project.category}
                     </div>
 
-                    <span className="absolute bottom-7 left-7 text-sm font-medium tracking-[0.2em] text-white">
+                    <span className="absolute bottom-7 left-7 text-sm font-semibold tracking-[0.2em] text-white">
                       PROJECT {project.number}
                     </span>
 
-                    <div className="absolute bottom-7 right-7 flex h-11 w-11 items-center justify-center rounded-full border border-white/60 text-white transition-all duration-300 group-hover:rotate-45 group-hover:bg-white group-hover:text-[#17251E]">
+                    <div className="absolute bottom-7 right-7 flex h-11 w-11 items-center justify-center rounded-full border border-white/60 text-white transition-all duration-300 group-hover:rotate-45 group-hover:border-[#32D400] group-hover:bg-[#32D400] group-hover:text-[#061A38]">
                       <ArrowUpRight size={19} />
                     </div>
                   </div>
 
+                  {/* PROJECT DETAILS */}
                   <div className="flex flex-col justify-center">
-                    <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-[#66816B]">
+                    <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#0B3F91]">
                       <span>{project.number}</span>
-                      <span className="h-px w-9 bg-[#AAB9A7]" />
+                      <span className="h-[2px] w-9 bg-[#32D400]" />
                       <span>{project.category}</span>
                     </div>
 
-                    <h3 className="mt-6 text-3xl font-medium leading-tight tracking-[-0.04em] md:text-4xl lg:text-5xl">
+                    <h3 className="mt-6 text-3xl font-semibold leading-tight tracking-[-0.04em] md:text-4xl lg:text-5xl">
                       {project.name}
                     </h3>
 
-                    <h4 className="mt-3 text-lg font-medium text-[#66816B]">
+                    <h4 className="mt-3 text-lg font-semibold text-[#0B3F91]">
                       {project.title}
                     </h4>
 
-                    <div className="mt-5 flex items-center gap-2 text-xs text-[#899186]">
-                      <MapPin size={15} />
+                    <div className="mt-5 flex items-center gap-2 text-xs font-medium text-[#64748B]">
+                      <MapPin size={15} className="text-[#32D400]" />
                       {project.location}
                     </div>
 
-                    <p className="mt-7 max-w-xl text-sm leading-8 text-[#737B72]">
+                    <p className="mt-7 max-w-xl text-sm leading-8 text-[#64748B]">
                       {project.description}
                     </p>
 
-                    <div className="mt-8 border-t border-[#DADDD3] pt-7">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#899186]">
+                    <div className="mt-8 border-t border-[#D8E3F0] pt-7">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#0B3F91]">
                         Project scope
                       </span>
 
                       <div className="mt-5 grid gap-4 sm:grid-cols-2">
                         {project.scope.map((item) => (
                           <div key={item} className="flex items-start gap-3">
-                            <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#66816B]" />
-                            <span className="text-xs leading-5 text-[#596358]">
+                            <CheckCircle2
+                              size={16}
+                              className="mt-0.5 shrink-0 text-[#32D400]"
+                            />
+                            <span className="text-xs leading-5 text-[#475569]">
                               {item}
                             </span>
                           </div>
@@ -405,9 +427,11 @@ export default function ProjectsPage() {
       </section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden bg-[#17251E] px-6 py-24 text-white md:px-14 md:py-32 lg:px-24">
-        <div className="pointer-events-none absolute -right-20 -top-32 h-[450px] w-[450px] rounded-full border border-white/[0.07]" />
-        <div className="pointer-events-none absolute -right-5 -top-16 h-[320px] w-[320px] rounded-full border border-white/[0.07]" />
+      <section className="relative overflow-hidden bg-[#061A38] px-6 py-24 text-white md:px-14 md:py-32 lg:px-24">
+        <div className="pointer-events-none absolute -right-20 -top-32 h-[450px] w-[450px] rounded-full border border-[#32D400]/20" />
+        <div className="pointer-events-none absolute -right-5 -top-16 h-[320px] w-[320px] rounded-full border border-[#32D400]/15" />
+
+        <div className="pointer-events-none absolute left-0 top-0 h-full w-1 bg-[#32D400]" />
 
         <motion.div
           variants={fadeUp}
@@ -418,16 +442,16 @@ export default function ProjectsPage() {
         >
           <div>
             <div className="mb-7 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#A9C9A9]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#A9C9A9]">
+              <span className="h-[2px] w-9 bg-[#32D400]" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#32D400]">
                 Your project starts here
               </span>
             </div>
 
-            <h2 className="text-4xl font-medium leading-[1.15] tracking-[-0.045em] md:text-6xl lg:text-7xl">
+            <h2 className="text-4xl font-semibold leading-[1.15] tracking-[-0.045em] md:text-6xl lg:text-7xl">
               Let&apos;s create
               <br />
-              <span className="text-[#A9C9A9]">what&apos;s next.</span>
+              <span className="text-[#32D400]">what&apos;s next.</span>
             </h2>
 
             <p className="mt-7 max-w-xl text-base leading-8 text-white/60">
@@ -438,10 +462,10 @@ export default function ProjectsPage() {
 
           <Link
             href="/contact"
-            className="group inline-flex shrink-0 items-center gap-5 rounded-full bg-[#B4CDB0] px-8 py-5 text-sm font-semibold text-[#17251E] transition-all duration-300 hover:bg-white"
+            className="group inline-flex shrink-0 items-center gap-5 rounded-full bg-[#32D400] px-8 py-5 text-sm font-bold text-[#061A38] transition-all duration-300 hover:bg-white"
           >
             Discuss your project
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#17251E] text-white transition-transform duration-300 group-hover:rotate-45">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#061A38] text-white transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight size={18} />
             </span>
           </Link>
